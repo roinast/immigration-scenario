@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{f659a3fb-1d6f-f111-ab0c-000d3a3827c9}" name="Immigration Officer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendimi_delegation" level="Basic" />
+    <RolePrivilege name="prvAppendIncident" level="Basic" />
+    <RolePrivilege name="prvAppendToimi_delegation" level="Basic" />
+    <RolePrivilege name="prvAppendToIncident" level="Basic" />
+    <RolePrivilege name="prvCreateimi_delegation" level="Basic" />
+    <RolePrivilege name="prvCreateIncident" level="Basic" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadimi_delegation" level="Basic" />
+    <RolePrivilege name="prvReadimi_escalationlog" level="Basic" />
+    <RolePrivilege name="prvReadIncident" level="Basic" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadQueue" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvReadUser" level="Global" />
+    <RolePrivilege name="prvWriteimi_delegation" level="Basic" />
+    <RolePrivilege name="prvWriteIncident" level="Basic" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

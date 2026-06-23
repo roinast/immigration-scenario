@@ -77,7 +77,51 @@
         </Address>
       </Addresses>
     </Publisher>
-    <RootComponents />
-    <MissingDependencies />
+    <RootComponents>
+      <RootComponent type="1" schemaName="imi_delegation" behavior="1" />
+      <RootComponent type="1" schemaName="imi_escalationlog" behavior="1" />
+      <RootComponent type="1" schemaName="incident" behavior="1" />
+      <RootComponent type="1" schemaName="systemuser" behavior="1" />
+      <RootComponent type="20" id="{89782058-1e6f-f111-ab0c-000d3a3827c9}" behavior="0" />
+      <RootComponent type="20" id="{f659a3fb-1d6f-f111-ab0c-000d3a3827c9}" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="1" schemaName="imi_delegation" displayName="Delegation" solution="Active" />
+        <Dependent type="1" schemaName="imi_delegation" displayName="Delegation" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="imi_escalationlog" displayName="Escalation Log" solution="Active" />
+        <Dependent type="1" schemaName="imi_escalationlog" displayName="Escalation Log" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="incident" displayName="Case" solution="msdynce_Service (9.0.5.56)">
+          <package appName="msdynce_Service" version="9.0.26052.1003">msdynce_ServiceAnchor (9.0.26052.1003)</package>
+        </Required>
+        <Dependent type="1" schemaName="incident" displayName="Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="incident" displayName="Case" solution="msdynce_Service (9.0.5.56)">
+          <package appName="msdynce_Service" version="9.0.26052.1003">msdynce_ServiceAnchor (9.0.26052.1003)</package>
+        </Required>
+        <Dependent type="2" schemaName="imi_casetype" displayName="Case Type" parentSchemaName="incident" parentDisplayName="Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="systemuser" displayName="SystemUser" parentSchemaName="" solution="OmnichannelTelephony (1.10.0.284)" />
+        <Dependent type="1" schemaName="systemuser" displayName="SystemUser" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="title" displayName="Case Title" parentSchemaName="incident" parentDisplayName="Case" solution="msdynce_Service (9.0.5.56)">
+          <package appName="msdynce_Service" version="9.0.26052.1003">msdynce_ServiceAnchor (9.0.26052.1003)</package>
+        </Required>
+        <Dependent type="10" schemaName="imi_incident_escalationlog_case" displayName="imi_incident_escalationlog_case" parentSchemaName="incident" parentDisplayName="Case" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="title" displayName="Case Title" parentSchemaName="incident" parentDisplayName="Case" solution="msdynce_Service (9.0.5.56)">
+          <package appName="msdynce_Service" version="9.0.26052.1003">msdynce_ServiceAnchor (9.0.26052.1003)</package>
+        </Required>
+        <Dependent type="10" schemaName="incident_imi_delegation_imi_CaseId" displayName="incident_imi_delegation_imi_CaseId" parentSchemaName="incident" parentDisplayName="Case" />
+      </MissingDependency>
+    </MissingDependencies>
   </SolutionManifest>
 </ImportExportXml>
