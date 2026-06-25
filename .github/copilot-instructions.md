@@ -4,8 +4,8 @@
 
 **ImmConnect** is a Workload Management Module for the Immigration Bureau (IB), built on **Microsoft Dynamics 365 / Power Platform / Dataverse**. The system handles case assignment automation, officer/manager dashboards, SLA tracking, escalation, delegation, and KPI reporting.
 
-- **Target environment:** `https://ccenter.crm.dynamics.com/`
-- **Dataverse solution:** `ImmigrationScenario` (unmanaged)
+- **Target environment:** `https://org1b64fa35.crm.dynamics.com/`
+- **Dataverse solution:** `NewImmigrationScenario` (unmanaged)
 - **Publisher:** `Immigration` | **Custom field prefix:** `imi` | **Option value prefix:** `82613`
 - **Solution path:** `solutions/ImmigrationScenario/`
 
@@ -37,12 +37,31 @@ Use the **ai-team agents** for feature development, QA, and project coordination
 
 **Rule:** If a task maps to a skill or agent above, invoke it — do not attempt the work inline. Only fall back to direct tool calls if no skill/agent covers the scenario.
 
+### Fleet Mode
+
+Use **fleet mode** (multiple background agents in parallel) when a task can be decomposed into independent workstreams. Launch all agents simultaneously and consolidate results — do not run them sequentially.
+
+**When to use fleet mode:**
+
+| Scenario | Agents to run in parallel |
+|---|---|
+| Building a new feature end-to-end | `ai-team-dev` (implementation) + `ai-team-qa` (test plan) |
+| Creating tables + flows + UI together | `dv-metadata` (schema) + `ai-team-dev` (Power Automate flows) |
+| Sprint kickoff | `ai-team-producer` (planning) + `dv-query` (data analysis) |
+| Security + data model review | `dv-metadata` (schema review) + `dv-security` (role setup) |
+
+**Fleet mode rules:**
+- Launch all independent agents in the **same response** using `mode: "background"`
+- After launching, continue doing independent work yourself — do **not** poll with `read_agent`
+- Wait for all agents to complete before consolidating and presenting results
+- If agents produce conflicting outputs, resolve manually before committing
+
 
 
 Every working session should start with these steps (in order):
 
-1. **Connect** — run `dv-connect` to authenticate and register the MCP server against `https://ccenter.crm.dynamics.com/`
-2. **Set solution context** — set the active solution to `ImmigrationScenario` so all new components are automatically added to it
+1. **Connect** — run `dv-connect` to authenticate and register the MCP server against `https://org1b64fa35.crm.dynamics.com/`
+2. **Set solution context** — set the active solution to `NewImmigrationScenario` so all new components are automatically added to it
 3. **Begin work** — use the appropriate `dv-*` skill for the task
 
 > The solution schema is currently in its initial state (no tables, roles, or workflows yet deployed). All domain entities listed below need to be built from scratch.
@@ -84,12 +103,12 @@ Authentication is handled by `scripts/auth.py`. Resolution order:
 
 `.env` (repo root, gitignored) must contain:
 ```
-DATAVERSE_URL=https://ccenter.crm.dynamics.com/
+DATAVERSE_URL=https://org1b64fa35.crm.dynamics.com/
 TENANT_ID=<your-tenant-id>
 MCP_CLIENT_ID=<mcp-client-id>
 DATAVERSE_PLUGIN_VERSION=1.6.0
 DATAVERSE_PLUGIN_AGENT=copilot
-SOLUTION_NAME=ImmigrationScenario
+SOLUTION_NAME=NewImmigrationScenario
 PUBLISHER_PREFIX=imi
 PAC_AUTH_PROFILE=<pac-auth-profile-name>
 # Optional — enables service principal / non-interactive auth:
@@ -97,7 +116,7 @@ PAC_AUTH_PROFILE=<pac-auth-profile-name>
 # CLIENT_SECRET=...
 ```
 
-Run `dataverse auth create --environment https://ccenter.crm.dynamics.com/` once to populate the shared cache. All Dataverse skills and Python scripts reuse it.
+Run `dataverse auth create --environment https://org1b64fa35.crm.dynamics.com/` once to populate the shared cache. All Dataverse skills and Python scripts reuse it.
 
 When a `dv-*` skill does not cover the scenario, use `scripts/auth.py` directly:
 
@@ -115,7 +134,7 @@ headers = get_plugin_headers("dv-metadata", get_token())
 
 - Solution XML is tracked at `solutions/ImmigrationScenario/Other/`
 - Solution zip exports are gitignored (`solutions/*.zip`)
-- All customizations must be added to the `ImmigrationScenario` solution before export
+- All customizations must be added to the `NewImmigrationScenario` solution before export
 - Use the `dv-solution` skill to export/import/promote the solution
 
 ## Security Model
